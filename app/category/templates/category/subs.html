@@ -1,0 +1,43 @@
+{% extends 'app/base.html' %}
+{% block content %}
+
+<div class="col-md-8 offset-md-2">
+    <div class="text-start mt-5 pt-3">
+        <a class="btn btn-black text-white-50 rounded-5" href="{% url 'all_cats' %}" role="button">All Categories</a>
+        <a class="btn btn-dark rounded-0" href="{% url 'all_subs' %}" role="button">Sub Categories</a>
+
+        <a class="btn btn-sm btn-outline-primary text-primary rounded-0 float-end" href="{% url 'all_subs' %}" role="button">
+            <i class="bi bi-plus-lg"> Create New Sub Category</i>
+        </a>
+    </div>
+    <table class="table table-bordered table-dark overflow-hidden">
+        <thead>
+            <tr>
+                <td>No.</td>
+                <td>Name</td>
+                <td>Image</td>
+                <td>Parent</td>
+                <td>Actions</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cat in cats %}
+            <tr>
+                <td>{{cat.id}}</td>
+                <td>{{cat.name}}</td>
+                <td><img class="rounded-0" src="{{cat.image.url}}" width="100px" height="70px" alt=""></td>
+                <td>{{cat.parent.name}}</td>
+                <td>
+                    <a class="btn btn-primary text-white rounded-0" href="{% url 'all_subs' %}" role="button">
+                        <i class="bi bi-pen-fill"></i>
+                    </a>
+                    <a class="btn btn-danger text-white rounded-0" href="{% url 'all_subs' %}" role="button">
+                        <i class="bi bi-trash2-fill"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
