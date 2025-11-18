@@ -1,0 +1,140 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<h1 class="text-center text-success my-5">Your Shopping Cart</h1>
+<div class="container">
+  <div class="col-md-10 offset-md-1">
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>No.</th>
+          <th>Name</th>
+          <th>Image</th>
+          <th>Count</th>
+          <th>Price</th>
+          <th>Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="productHolder"></tbody>
+
+      <tfoot class="table-light">
+        <tr>
+          <th colspan="5" class="text-end">Total</th>
+          <th colspan="2" id="grandTotal"></th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- Dynamic Button -->
+    <button id="actionBtn" onclick="actionClick()" class="btn shadow rounded-5 float-end">
+    </button>
+
+  </div>
+</div>
+
+
+<script>
+  let product = "{{product}}";
+  product = product.replace(/&quot;/g, '"');
+  let products = JSON.parse(product);
+
+  document.querySelector('.cart_count').innerHTML = products.length;
+
+  let genrateCards = (products) => {
+    let str = "";
+    let grandtotal = 0;
+
+    products.forEach((product, index) => {
+      grandtotal += product.count * product.price;
+      str += `
+        <tr>
+          <td>${++index}</td>
+          <td>${product.name}</td>
+          <td><img src="http://127.0.0.1:8000/media/${product.image}" width="30" height="30"></td>
+          <td>
+            <button onclick="addItemCount('${product.id}', true)" class="btn btn-success rounded-5 btn-sm">
+              <i class="bi bi-plus-lg"></i>
+            </button>
+            <span class="mx-2">${product.count}</span>
+            <button onclick="addItemCount('${product.id}', false)" class="btn btn-dark opacity-25 rounded-5 btn-sm">
+              <i class="bi bi-dash-lg"></i>
+            </button>
+          </td>
+          <td>${product.price}</td>
+          <td>${product.amount}</td>
+          <td>
+            <button onclick="removeItem('${product.id}')" class="btn btn-dark rounded-5 btn-sm">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </td>
+        </tr>`;
+    });
+
+    document.querySelector('#productHolder').innerHTML = str;
+    document.querySelector('#grandTotal').innerHTML = grandtotal.toLocaleString() + " Ks";
+
+    updateButton();   // <<< Button Update
+  }
+
+
+  let updateButton = () => {
+    let btn = document.querySelector("#actionBtn");
+
+    if (products.length === 0) {
+      btn.innerHTML = `<i class="bi bi-arrow-left"></i> Back`;
+      btn.className = "btn btn-secondary shadow rounded-5 float-end";
+    } else {
+      btn.innerHTML = `<i class="bi bi-check2"></i> Checkout`;
+      btn.className = "btn btn-success shadow rounded-5 float-end";
+    }
+  }
+
+
+  let actionClick = () => {
+    if (products.length === 0) {
+      window.location.href = "/";
+      return;
+    }
+
+    let orderList = "";
+    products.forEach((product) => {
+      orderList += product.id + ":" + product.count + ",";
+    });
+
+    orderList = orderList.slice(0, -1);
+    window.location.href = `http://localhost:8000/checkout/${orderList}`;
+  }
+
+
+  let removeItem = (id) => {
+    products = products.filter(item => item.id != id);
+    localStorage.setItem("orderList", JSON.stringify(products.map(p => p.id)));
+    genrateCards(products);
+  }
+
+
+  let addItemCount = (id, con) => {
+    products.forEach((product) => {
+      if (product.id == id) {
+        if (con) product.count += 1;
+        else if (product.count > 1) product.count -= 1;
+
+        product.amount = product.price * product.count;
+      }
+    });
+    genrateCards(products);
+  }
+
+  products.forEach((p) => {
+    p.count = 1;
+    p.amount = p.price;
+  });
+
+  localStorage.setItem("orderList", JSON.stringify(products.map(p => p.id)));
+  genrateCards(products);
+
+</script>
+
+{% endblock %}

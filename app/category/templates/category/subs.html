@@ -3,11 +3,11 @@
 
 <div class="col-md-8 offset-md-2">
     <div class="text-start mt-5 pt-3">
-        <a class="btn btn-black text-white-50 rounded-5" href="{% url 'all_cats' %}" role="button">All Categories</a>
+        <a class="btn btn-black text-white-50 rounded-0" href="{% url 'all_cats' %}" role="button">All Categories</a>
         <a class="btn btn-dark rounded-0" href="{% url 'all_subs' %}" role="button">Sub Categories</a>
 
-        <a class="btn btn-sm btn-outline-primary text-primary rounded-0 float-end" href="{% url 'all_subs' %}" role="button">
-            <i class="bi bi-plus-lg"> Create New Sub Category</i>
+        <a class="btn btn-sm btn-success text-white rounded-0 float-end" href="{% url 'create_sub' %}" role="button">
+            <i class="bi bi-plus"> Create New Sub Category</i>
         </a>
     </div>
     <table class="table table-bordered table-dark overflow-hidden">
@@ -28,10 +28,10 @@
                 <td><img class="rounded-0" src="{{cat.image.url}}" width="100px" height="70px" alt=""></td>
                 <td>{{cat.parent.name}}</td>
                 <td>
-                    <a class="btn btn-primary text-white rounded-0" href="{% url 'all_subs' %}" role="button">
+                    <a class="btn btn-primary text-white rounded-0" href="{% url 'edit_sub' cat.id %}" role="button">
                         <i class="bi bi-pen-fill"></i>
                     </a>
-                    <a class="btn btn-danger text-white rounded-0" href="{% url 'all_subs' %}" role="button">
+                    <a class="btn btn-danger text-white rounded-0" href="{% url 'delete_sub' cat.id %}" role="button">
                         <i class="bi bi-trash2-fill"></i>
                     </a>
                 </td>

@@ -1,0 +1,52 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="container col-md-6 mt-5 offset-md-3">
+    <h1 class="text-start">Register</h1>
+
+    <form method="post" class="p-4 text-white">
+        {% csrf_token %}
+
+        <div class="row">
+            <!-- Username -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">{{ form.username.label }}</label>
+                {{ form.username }}
+                <small class="text-danger">{{ form.username.errors }}</small>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">{{ form.phone.label }}</label>
+                {{ form.phone }}
+                <small class="text-danger">{{ form.phone.errors }}</small>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{{ form.email.label }}</label>
+            {{ form.email }}
+            <small class="text-danger">{{ form.email.errors }}</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{{ form.password1.label }}</label>
+            {{ form.password1 }}
+            <small class="text-danger">{{ form.password1.errors }}</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{{ form.password2.label }}</label>
+            {{ form.password2 }}
+            <small class="text-danger">{{ form.password2.errors }}</small>
+        </div>
+
+        <div class="float-end mt-3">
+            <a class="btn btn-dark text-white rounded-0" href="{% url 'all_cats' %}">Back</a>
+            <button class="btn btn-primary px-5 rounded-0" type="submit">Register</button>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

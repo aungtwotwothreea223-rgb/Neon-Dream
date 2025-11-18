@@ -1,0 +1,68 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="container mt-3">
+  
+  <div class="col-md-6 offset-md-3">
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <strong>{{message}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="row">
+    {% for product in products %}
+    <div class="col-md-3 mb-4">
+      <div class="card bg-black text-light rounded-4 shadow p-2">
+        <img src="{{product.image.url}}" class="card-img-top rounded-5" alt="...">
+
+        <div class="text-white-50 my-3">
+          <a class="btn text-white float-start rounded-5">
+            {{product.category.name}} {{product.subcat.name}} {{product.name}}
+          </a>
+          <a class="btn text-white float-end rounded-5">
+            $ {{product.price}}
+          </a>
+        </div>
+        <div>
+          <button onclick="addToCart('{{product.id}}')" class="btn bg-success bg-opacity-25 text-white float-end rounded-3">
+            <i class="bi bi-bag-plus-fill me-2"></i>Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- javascript start -->
+  <script>
+    localStorage.removeItem('orderList');
+    document.querySelector('.cart_count').innerHTML = 0;
+    let cardProduct = [];
+    let oldProduct = localStorage.getItem('orderList');
+    if (oldProduct != null) {
+      cardProduct = JSON.parse(oldProduct);
+      document.querySelector('.cart_count').innerHTML = cardProduct.length;
+    }
+    let addToCart = (id) => {
+      let index = cardProduct.indexOf(id);
+      if (index == -1) {
+        cardProduct.push(id);
+        document.querySelector('.cart_count').innerHTML = cardProduct.length;
+        localStorage.setItem('orderList', JSON.stringify(cardProduct));
+      }
+    }
+    let showCardView = () => {
+      let products = JSON.parse(localStorage.getItem('orderList'));
+      if (products.length > 0) {
+        let product = products.join(',');
+        window.location.href = `http://localhost:8000/cartview/${product}`
+      }
+    }
+  </script>
+  <!-- javascript end -->
+  {% endblock %}

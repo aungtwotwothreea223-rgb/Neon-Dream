@@ -5,7 +5,9 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('cats/', include('category.urls'))
+    path('cats/', include('category.urls')),
+    path('user/', include('user.urls')),
+    path('', include('product.urls')),
 ]
 
 if settings.DEBUG:
