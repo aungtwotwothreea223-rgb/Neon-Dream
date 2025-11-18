@@ -22,7 +22,8 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'app',
     'category',
-    'user', 
+    'user',
+    "rest_framework",
     'product',
     'django.contrib.admin',
     'django.contrib.auth',

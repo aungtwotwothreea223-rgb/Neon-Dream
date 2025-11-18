@@ -6,14 +6,21 @@ from django.http import HttpResponse
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 
-# Create your views here.
+import random
+from django.shortcuts import render
+from .models import Product
+
 def products(request):
     products = Product.objects.all()
+
+    carousel_images = random.sample(list(products), min(8, len(products)))
+
     context = {
-        'title':'Products',
-        'products':Product.objects.all()
+        'title': 'Products',
+        'products': products,
+        'carousel_images': carousel_images
     }
-    return render(request, 'product/index.html',context)
+    return render(request, 'product/index.html', context)
 
 def cartview(request,ost):
     orderList = ost.split(',')
